@@ -1,0 +1,74 @@
+{
+  "name": "@tapetown-audio/session-bag",
+  "version": "1.0.0",
+  "description": "Zero-dependency NARAS P&E Wing DAW session archive hygiene auditor and RFC 8493 BagIt SHA-256 bit-rot verifier (CLI + browser/Node ESM).",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://archive.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tapetown-Audio/session-bag.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/node.js",
+  "browser": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "session-bag": "./bin/session-bag.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "browser": "./src/index.js",
+      "node": "./src/node.js",
+      "default": "./src/index.js"
+    },
+    "./node": {
+      "types": "./src/index.d.ts",
+      "import": "./src/node.js"
+    },
+    "./browser": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/session-bag.test.js"
+  },
+  "keywords": [
+    "audio",
+    "archiving",
+    "bagit",
+    "rfc-8493",
+    "sha256",
+    "bit-rot",
+    "naras",
+    "daw",
+    "wav",
+    "recording",
+    "mixing",
+    "mastering",
+    "checksum"
+  ],
+  "license": "MIT"
+}

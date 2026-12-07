@@ -1,0 +1,12 @@
+{
+  "name": "session-bag",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency NARAS P&E Wing DAW session archive hygiene auditor, RFC 8493 BagIt SHA-256 bit-rot verifier (@tapetown-audio/session-bag), CLI, and browser-local workbench by Tapetown Studio.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/core/test/session-bag.test.js",
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs && python3 -m http.server 8792 --directory site/public"
+  }
+}

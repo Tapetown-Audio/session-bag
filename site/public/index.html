@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session Bag | DAW Archive Audit &amp; RFC 8493 Bit-Rot Verifier | Tapetown Studio</title>
+<meta name="description" content="Free browser-local DAW session archive auditor and RFC 8493 BagIt SHA-256 bit-rot verifier. Check NARAS P&amp;E Wing hygiene and catch silent WAV corruption with zero uploads.">
+<link rel="canonical" href="https://archive.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="Session Bag | DAW Archive Audit &amp; Bit-Rot Verifier">
+<meta property="og:description" content="Audit recording sessions against NARAS P&amp;E Wing archival guidelines, seal folders with RFC 8493 BagIt SHA-256 manifests, and catch 1-byte bit-rot locally in your browser. Zero uploads, MIT open source.">
+<meta property="og:url" content="https://archive.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Session Bag | Tapetown Studio">
+<meta name="twitter:description" content="Browser-local NARAS session hygiene auditor and RFC 8493 BagIt SHA-256 bit-rot verifier. Zero uploads, zero accounts.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/Tapetown-Audio"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0009-0009-3449-3097",
+        "url": "https://orcid.org/0009-0009-3449-3097"
+      },
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "sameAs": [
+        "https://www.gustavscheel.com/"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://archive.tapetownstudio.com/#app",
+      "name": "Session Bag",
+      "alternateName": "session-bag",
+      "url": "https://archive.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with File API and Web Crypto SubtleCrypto support",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local DAW session archival hygiene auditor and RFC 8493 BagIt SHA-256 bit-rot verifier. Drop a recording or mixing session folder to audit Recording Academy P&E Wing / NARAS readiness, generate SHA-256 manifests and SESSION_INFO.md, or verify existing archives against silent single-byte corruption with zero file uploads.",
+      "featureList": [
+        "Browser-local Web Crypto SubtleCrypto SHA-256 hashing with zero file uploads",
+        "Recording Academy P&E Wing / NARAS archival hygiene audit across 6 studio checks",
+        "Local WAV, BWF, RF64, and AIFF header inspection for sample rate, bit depth, channels, and stem duration parity",
+        "Non-destructive RFC 8493 BagIt sidecar export: manifest-sha256.txt, bagit.txt, bag-info.txt, and SESSION_INFO.md",
+        "Bit-rot archive verifier reporting ALL FILES INTACT or exact CORRUPTED, MISSING, and UNTRACKED files",
+        "Built-in 1-click synthetic archive + 1-byte WAV bit-rot demonstration",
+        "Matching zero-dependency Node.js CLI (@tapetown-audio/session-bag) with streaming SHA-256 for multi-gigabyte multitrack folders"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://archive.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/session-bag",
+      "codeRepository": "https://github.com/Tapetown-Audio/session-bag",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Web Browser / Node.js 18+",
+      "license": "https://opensource.org/license/mit",
+      "description": "Zero-dependency ESM library and CLI for NARAS P&E Wing DAW session hygiene auditing, RFC 8493 BagIt SHA-256 sealing, and bit-rot verification.",
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "creator": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archive.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is bit-rot and how does it damage studio WAV files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bit-rot is silent data corruption on hard drives, SSDs, or during file transfers. Magnetic domains weaken over years on cold spinning drives, flash cells lose charge on unpowered SSDs, and bad sectors or flaky USB cables can flip single bytes. A WAV file can keep its exact byte size and valid RIFF header while gaining digital clicks, noise bursts, or an unopenable session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my audio stems or session folders uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All WAV/AIFF header reads, NARAS hygiene checks, and SHA-256 checksum calculations run locally inside your browser using the File API and Web Crypto SubtleCrypto. No audio bytes, filenames, or metadata leave your computer, and no accounts or tracking cookies are used."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does sealing a folder move or modify my DAW files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Session Bag is strictly non-destructive. It never renames, moves, re-encodes, or alters any audio or DAW project file. It produces four plain-text sidecar files (manifest-sha256.txt, bagit.txt, bag-info.txt, and SESSION_INFO.md) that sit at the root of your session folder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why use RFC 8493 BagIt instead of a proprietary backup app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RFC 8493 BagIt is an open plain-text specification used by the Library of Congress, national sound archives, and universities. Because manifest-sha256.txt is standard SHA-256 text, anyone can verify your archive decades from now using Session Bag, standard BagIt tools, or built-in sha256sum/shasum commands with zero vendor lock-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I archive very large multi-gigabyte multitrack sessions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Browser tabs hold each file in RAM while hashing with SubtleCrypto, which works smoothly for mixes, EPs, and typical stem folders up to a few hundred megabytes per file. For 20 GB to 100 GB live album or multi-track folders, run the matching streaming Node.js CLI with npx @tapetown-audio/session-bag seal . and verify . directly in your terminal."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">session-bag</a>
+    <div class="tagline">naras session archive audit and rfc 8493 bagit sha-256 bit-rot verifier</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">tool</a>
+    <a href="#cli">cli</a>
+    <a href="#guide">guide</a>
+    <a href="#faq">faq</a>
+    <a href="https://github.com/Tapetown-Audio/session-bag">github</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">Session Bag</h1>
+  <p class="sub-intro">Audit recording and mixing session folders against Recording Academy P&amp;E Wing / NARAS guidelines, seal them with RFC 8493 BagIt SHA-256 manifests, and catch silent 1-byte bit-rot locally in your browser. Zero uploads, zero accounts, MIT open source.</p>
+
+  <div class="mode-bar" role="group" aria-label="Tool mode">
+    <span class="controls-label">mode</span>
+    <button type="button" class="mode-btn" id="tab-seal" data-mode="seal" aria-pressed="true">Seal &amp; Audit Folder</button>
+    <button type="button" class="mode-btn" id="tab-verify" data-mode="verify" aria-pressed="false">Verify Archive (Bit-Rot Check)</button>
+  </div>
+
+  <!-- TAB 1: SEAL & AUDIT SESSION FOLDER -->
+  <div id="panel-seal">
+    <div class="folder-drop" id="seal-drop" tabindex="0" role="button" aria-label="Drop a local session folder or click to select a folder">
+      <div class="drop-head">
+        <span class="drop-tag">Session Folder (Local Only)</span>
+        <span class="drop-state" id="seal-drop-state">ready</span>
+      </div>
+      <div class="drop-title" id="seal-drop-title">Drop a session folder here, or click to select</div>
+      <div class="drop-meta" id="seal-drop-meta">Scans WAV/BWF/RF64/AIFF headers, runs 6 NARAS archival checks, and hashes every file with SHA-256 locally.</div>
+      <input type="file" id="seal-folder-input" webkitdirectory directory multiple hidden>
+    </div>
+
+    <div class="action-strip">
+      <button type="button" class="btn btn-primary btn-plain" id="seal-select-btn">Select Session Folder</button>
+      <button type="button" class="btn btn-plain" id="seal-demo-btn">Load synthetic 4-track demo session</button>
+      <button type="button" class="btn" id="seal-clear-btn" disabled>Clear</button>
+    </div>
+
+    <p class="privacy-note">Runs 100% locally in your browser using File API + Web Crypto SubtleCrypto SHA-256. Audio never leaves your computer and files on disk are never modified.</p>
+
+    <details class="meta-details" id="meta-details" open>
+      <summary>Session Metadata (Optional: populates bag-info.txt and SESSION_INFO.md)</summary>
+      <div class="meta-grid">
+        <div class="field">
+          <label for="meta-artist">Artist / Band</label>
+          <input type="text" id="meta-artist" placeholder="e.g. North Coast Quartet" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="meta-project">Album / Song / Project</label>
+          <input type="text" id="meta-project" placeholder="e.g. Harbor Tapes" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="meta-engineer">Engineer</label>
+          <input type="text" id="meta-engineer" placeholder="e.g. Rasmus Bredvig" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="meta-studio">Studio / Source Organization</label>
+          <input type="text" id="meta-studio" placeholder="e.g. Tapetown Studio" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="meta-bpm">BPM / Tempo</label>
+          <input type="text" id="meta-bpm" placeholder="e.g. 124" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="meta-id">Catalog / External ID</label>
+          <input type="text" id="meta-id" placeholder="e.g. TT-2026-01" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="meta-date">Archive Date</label>
+          <input type="text" id="meta-date" placeholder="YYYY-MM-DD" autocomplete="off">
+        </div>
+        <div class="field full">
+          <label for="meta-notes">Session Notes</label>
+          <textarea id="meta-notes" placeholder="e.g. Consolidated from bar 1 at 48 kHz / 24-bit. Printed mix and dry/wet stems included."></textarea>
+        </div>
+      </div>
+    </details>
+
+    <div class="progress-wrap" id="seal-progress" hidden aria-live="polite">
+      <div class="progress-meta">
+        <span id="seal-progress-label">Hashing files locally...</span>
+        <span class="num bright" id="seal-progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="seal-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="notice-box sev-fail" id="seal-error" hidden role="alert">
+      <div class="notice-title">Unable to scan folder</div>
+      <p id="seal-error-text"></p>
+    </div>
+
+    <div id="seal-results" class="sub-block" hidden aria-live="polite">
+      <div class="label-row">
+        <h2 class="label-h">session summary</h2>
+        <span class="badge" id="seal-hygiene-badge">HYGIENE: PASS</span>
+      </div>
+
+      <div class="readout-sheet">
+        <div class="readout-row">
+          <div class="readout-key">Payload</div>
+          <div class="readout-val">
+            <span class="readout-primary num" id="seal-file-count">--</span>
+            <span class="muted num" id="seal-total-size">--</span>
+            <span class="muted xs num" id="seal-oxum">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">Audio Specs</div>
+          <div class="readout-val">
+            <span class="bright" id="seal-audio-specs">--</span>
+            <span class="muted num" id="seal-audio-dur">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">Inventory</div>
+          <div class="readout-val">
+            <span class="num" id="seal-inventory-counts">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">Checksum</div>
+          <div class="readout-val">
+            <span class="bright">SHA-256 (RFC 8493 BagIt v1.0)</span>
+            <span class="muted xs" id="seal-elapsed">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-block">
+        <div class="label-row">
+          <h3 class="label-h">naras p&amp;e wing archival hygiene audit</h3>
+          <span class="xs muted num" id="seal-checks-summary">--</span>
+        </div>
+        <div class="hygiene-list" id="seal-hygiene-list"></div>
+      </div>
+
+      <div class="sub-block">
+        <div class="label-row">
+          <h3 class="label-h">download rfc 8493 archive sidecars</h3>
+          <button type="button" class="btn btn-primary" id="download-all-btn">Download all 4 files</button>
+        </div>
+        <p class="small muted" style="margin-bottom:12px;">Save these four plain-text files into the root of your session folder alongside your audio subfolders. Your WAV and DAW files remain untouched.</p>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <div class="download-info">
+              <span class="download-name">manifest-sha256.txt</span>
+              <span class="download-desc">SHA-256 digest for every payload file</span>
+            </div>
+            <button type="button" class="btn" data-download="manifest-sha256.txt">Download</button>
+          </div>
+          <div class="download-card">
+            <div class="download-info">
+              <span class="download-name">bagit.txt</span>
+              <span class="download-desc">RFC 8493 v1.0 UTF-8 declaration</span>
+            </div>
+            <button type="button" class="btn" data-download="bagit.txt">Download</button>
+          </div>
+          <div class="download-card">
+            <div class="download-info">
+              <span class="download-name">bag-info.txt</span>
+              <span class="download-desc">Payload-Oxum + studio metadata tags</span>
+            </div>
+            <button type="button" class="btn" data-download="bag-info.txt">Download</button>
+          </div>
+          <div class="download-card">
+            <div class="download-info">
+              <span class="download-name">SESSION_INFO.md</span>
+              <span class="download-desc">Human-readable credits &amp; audio inventory</span>
+            </div>
+            <button type="button" class="btn" data-download="SESSION_INFO.md">Download</button>
+          </div>
+        </div>
+
+        <div class="controls-row" style="margin-top:14px;margin-bottom:0" role="group" aria-label="Preview generated archive file">
+          <span class="controls-label">preview</span>
+          <button type="button" class="seg-btn" data-preview="manifest-sha256.txt" aria-pressed="true">manifest-sha256.txt</button>
+          <button type="button" class="seg-btn" data-preview="SESSION_INFO.md" aria-pressed="false">SESSION_INFO.md</button>
+          <button type="button" class="seg-btn" data-preview="bag-info.txt" aria-pressed="false">bag-info.txt</button>
+          <button type="button" class="seg-btn" data-preview="bagit.txt" aria-pressed="false">bagit.txt</button>
+          <button type="button" class="btn" id="copy-preview-btn" style="margin-left:auto;">Copy text</button>
+        </div>
+        <pre class="preview-box" id="seal-preview-box"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: VERIFY ARCHIVE (BIT-ROT CHECK) -->
+  <div id="panel-verify" hidden>
+    <div class="folder-drop" id="verify-drop" tabindex="0" role="button" aria-label="Drop an archived session folder containing manifest-sha256.txt">
+      <div class="drop-head">
+        <span class="drop-tag">Archived Folder (Must Contain manifest-sha256.txt)</span>
+        <span class="drop-state" id="verify-drop-state">ready</span>
+      </div>
+      <div class="drop-title" id="verify-drop-title">Drop an archived folder here, or click to select</div>
+      <div class="drop-meta" id="verify-drop-meta">Re-hashes every file locally with SHA-256 and checks for corrupted bytes, missing tracks, or untracked additions.</div>
+      <input type="file" id="verify-folder-input" webkitdirectory directory multiple hidden>
+    </div>
+
+    <div class="action-strip">
+      <button type="button" class="btn btn-primary btn-plain" id="verify-bitrot-demo-btn">Load synthetic archive + 1-byte bit-rot demo</button>
+      <button type="button" class="btn btn-plain" id="verify-clean-demo-btn">Load clean intact demo</button>
+      <button type="button" class="btn btn-plain" id="verify-select-btn">Select Archive Folder</button>
+      <button type="button" class="btn" id="verify-clear-btn" disabled>Clear</button>
+      <label class="toggle-check">
+        <input type="checkbox" id="verify-allow-untracked">
+        <span>Allow untracked files</span>
+      </label>
+    </div>
+
+    <p class="privacy-note">Works with both non-destructive in-place session folders and standard RFC 8493 <code>data/</code> bags. Zero uploads.</p>
+
+    <div class="progress-wrap" id="verify-progress" hidden aria-live="polite">
+      <div class="progress-meta">
+        <span id="verify-progress-label">Re-hashing archive files...</span>
+        <span class="num bright" id="verify-progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="verify-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="notice-box sev-fail" id="verify-error" hidden role="alert">
+      <div class="notice-title">Unable to verify archive</div>
+      <p id="verify-error-text"></p>
+    </div>
+
+    <div id="verify-results" class="sub-block" hidden aria-live="polite">
+      <div class="verdict-banner" id="verify-banner">
+        <div>
+          <div class="verdict-title" id="verify-verdict-title">ALL FILES INTACT</div>
+          <div class="verdict-sub" id="verify-verdict-sub">--</div>
+        </div>
+        <div class="action-strip">
+          <span class="badge" id="verify-status-badge">PASS</span>
+          <button type="button" class="btn" id="copy-verify-btn">Copy report</button>
+        </div>
+      </div>
+
+      <div class="notice-box sev-info" id="verify-demo-note" hidden style="margin-top:0;margin-bottom:14px;">
+        <div class="notice-title">Synthetic Bit-Rot Demonstration Active</div>
+        <p id="verify-demo-note-text"></p>
+      </div>
+
+      <div class="readout-sheet">
+        <div class="readout-row">
+          <div class="readout-key">Intact</div>
+          <div class="readout-val">
+            <span class="readout-primary num" id="verify-count-passed">--</span>
+            <span class="muted xs" id="verify-elapsed">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">Issues</div>
+          <div class="readout-val">
+            <span class="num" id="verify-count-corrupted">--</span>
+            <span class="num" id="verify-count-missing">--</span>
+            <span class="num" id="verify-count-untracked">--</span>
+          </div>
+        </div>
+        <div class="readout-row" id="verify-baginfo-row" hidden>
+          <div class="readout-key">Bag Metadata</div>
+          <div class="readout-val">
+            <span class="small" id="verify-baginfo-text">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>File Path</th>
+              <th>Size</th>
+              <th>SHA-256 Digest Check</th>
+            </tr>
+          </thead>
+          <tbody id="verify-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLI QUICK REFERENCE -->
+<section class="block prose" id="cli">
+  <h2 class="label-h">command-line interface</h2>
+  <h2>Streaming CLI for Multi-Gigabyte Multitrack Sessions</h2>
+  <p>For 20 GB to 100 GB live albums, full-band tracking folders, or automated drive scrubs, run the zero-dependency Node.js CLI directly in your terminal. It uses streaming <code>node:crypto</code> SHA-256 so large 96 kHz WAV files hash with constant memory overhead.</p>
+  <pre class="code-block"># 1. Audit NARAS archival hygiene and preview SESSION_INFO.md
+npx @tapetown-audio/session-bag check ./MySong_Session --artist "Band Name" --project "Album Title"
+
+# 2. Hash every file and write bagit.txt, bag-info.txt, manifest-sha256.txt, SESSION_INFO.md
+npx @tapetown-audio/session-bag seal ./MySong_Session --artist "Band Name" --engineer "Engineer Name"
+
+# 3. Verify integrity months or years later (exits 0 if intact, 1 on any bit-rot or missing file)
+npx @tapetown-audio/session-bag verify ./MySong_Session</pre>
+</section>
+
+<!-- PLAIN-ENGLISH REFERENCE GUIDE -->
+<section class="block prose" id="guide">
+  <h2 class="label-h">reference guide</h2>
+  <h2>What Bit-Rot Is and Why Drives Silently Corrupt WAV Files</h2>
+  <p>Hard drives and SSDs do not always fail loudly. Over two to five years on a shelf, magnetic domains on spinning drives weaken and flash cells on unpowered SSDs slowly lose electrical charge. A single flipped bit can also slip past an unverified USB hub copy or a flaky external enclosure without triggering an operating system error.</p>
+  <p>When one byte flips inside the audio data chunk of a 24-bit WAV file, macOS Finder and Windows Explorer still display the exact same file size and modification date. Your DAW still opens the file because the 44-byte RIFF header is intact. The damage only surfaces years later when you reopen a finished record for a reissue, stem remix, or sync request and hear a full-scale digital click or discover a track will no longer decode.</p>
+
+  <h3>How RFC 8493 BagIt SHA-256 Manifests Catch Single-Bit Corruption</h3>
+  <p>A cryptographic SHA-256 checksum reads every single byte of a file and reduces it to a 64-character fingerprint. Changing even one bit anywhere in a 500 MB multitrack WAV produces a completely different 64-character digest. Comparing current hashes against the original manifest proves mathematically whether every track on a backup drive matches the day it left the studio.</p>
+  <div class="formula-strip">
+    <div><strong><code>manifest-sha256.txt</code>:</strong> One SHA-256 digest and relative path per archived file (RFC 8493 Section 2.1.3).</div>
+    <div><strong><code>bagit.txt</code>:</strong> Standard two-line declaration (<code>BagIt-Version: 1.0</code>, <code>UTF-8</code>).</div>
+    <div><strong><code>bag-info.txt</code>:</strong> Machine-readable tags including <code>Payload-Oxum</code> (exact total bytes and file count), bagging date, artist, project, and engineer.</div>
+    <div><strong><code>SESSION_INFO.md</code>:</strong> Human-readable liner notes, sample rate/bit depth summary, hygiene audit, and full file inventory.</div>
+  </div>
+  <p>Because these four files are plain UTF-8 text sitting next to your audio, your archive stays readable on macOS, Windows, and Linux without proprietary software or subscriptions.</p>
+
+  <h3>NARAS / Recording Academy P&amp;E Wing Session Hygiene</h3>
+  <p>A checksum protects bytes, while session hygiene makes sure those bytes are usable ten years later when today's DAW version or third-party plugins no longer run. Following Recording Academy Producers &amp; Engineers Wing delivery and archiving recommendations:</p>
+  <ul class="dash">
+    <li><strong>Consolidate zero-start lossless stems:</strong> Export every multitrack or stem as uncompressed 24-bit WAV or AIFF starting at bar 1 (00:00:00) so any future DAW aligns every instrument automatically.</li>
+    <li><strong>Include a printed stereo reference mix:</strong> Always archive the final stereo mix (and rough mix if unfinished) alongside the stems so future engineers can match the intended balance, reverb tails, and tone.</li>
+    <li><strong>Keep one consistent sample rate:</strong> Avoid mixing 44.1 kHz and 48 kHz WAVs inside the same song folder.</li>
+    <li><strong>Strip DAW cache and OS junk before sealing:</strong> Delete <code>.DS_Store</code>, <code>WaveCache.wfm</code>, <code>.reapeaks</code>, <code>Fade Files</code>, and auto-backup clutter so your manifest only tracks real master material.</li>
+    <li><strong>Use plain cross-platform ASCII filenames:</strong> Avoid <code>&lt; &gt; : " | ? *</code>, trailing dots, and accented characters that break when moving drives between macOS, Windows, and exFAT disks.</li>
+  </ul>
+
+  <h3>The 3-2-1 Backup Rule for Finished Records</h3>
+  <p>A checksum detects silent corruption, and redundant copies let you repair it. Keep finished album sessions under the 3-2-1 rule:</p>
+  <ul class="dash">
+    <li><strong>3 total copies:</strong> Your working studio copy plus two independent archive copies.</li>
+    <li><strong>2 different storage media:</strong> For example, a local RAID or spinning archive drive plus a separate offline external drive or LTO tape. Do not rely on unpowered consumer SSDs alone for multi-year cold storage.</li>
+    <li><strong>1 offsite copy:</strong> Keep one copy in a different building (cloud object storage or a drive stored away from the studio) to survive fire, flood, or theft.</li>
+    <li><strong>Verify every 6 to 12 months:</strong> Run <code>session-bag verify</code> across your archive drives once or twice a year. If one copy flags a corrupted WAV, immediately overwrite that single file from a clean verified copy.</li>
+  </ul>
+</section>
+
+<!-- FAQ -->
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">What is bit-rot and how does it damage studio WAV files?</h3>
+      <p class="faq-a">Bit-rot is silent data corruption on hard drives, SSDs, or during file transfers. Magnetic domains weaken over years on cold spinning drives, flash cells lose charge on unpowered SSDs, and bad sectors or flaky USB cables can flip single bytes. A WAV file can keep its exact byte size and valid RIFF header while gaining digital clicks, noise bursts, or an unopenable session.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Are my audio stems or session folders uploaded to a server?</h3>
+      <p class="faq-a">No. All WAV/AIFF header reads, NARAS hygiene checks, and SHA-256 checksum calculations run locally inside your browser using the File API and Web Crypto SubtleCrypto. No audio bytes, filenames, or metadata leave your computer, and no accounts or tracking cookies are used.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Does sealing a folder move or modify my DAW files?</h3>
+      <p class="faq-a">No. Session Bag is strictly non-destructive. It never renames, moves, re-encodes, or alters any audio or DAW project file. It produces four plain-text sidecar files (<code>manifest-sha256.txt</code>, <code>bagit.txt</code>, <code>bag-info.txt</code>, and <code>SESSION_INFO.md</code>) that sit at the root of your session folder.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Why use RFC 8493 BagIt instead of a proprietary backup app?</h3>
+      <p class="faq-a">RFC 8493 BagIt is an open plain-text specification used by the Library of Congress, national sound archives, and universities. Because <code>manifest-sha256.txt</code> is standard SHA-256 text, anyone can verify your archive decades from now using Session Bag, standard BagIt tools, or built-in <code>sha256sum</code> / <code>shasum</code> commands with zero vendor lock-in.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">How should I archive very large multi-gigabyte multitrack sessions?</h3>
+      <p class="faq-a">Browser tabs hold each file in RAM while hashing with SubtleCrypto, which works smoothly for mixes, EPs, and typical stem folders up to a few hundred megabytes per file. For 20 GB to 100 GB live album or multi-track folders, run the matching streaming Node.js CLI with <code>npx @tapetown-audio/session-bag seal .</code> and <code>verify .</code> directly in your terminal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALM TAPETOWN ROUTING -->
+<section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
+  <div class="routing-box">
+    <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Preparing multitracks for mixing or mastering?</h2>
+    <p class="small">Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Rasmus Bredvig</div>
+        <div class="routing-role">Producer and mixing engineer</div>
+        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
+          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
+          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
+          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Gustav Scheel</div>
+        <div class="routing-role">Mixing and mastering engineer</div>
+        <p class="small">Mixing for indie folk, Americana, alt-country, slowcore, and indie pop, plus dynamic mastering for streaming, vinyl, and cassette.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <span class="foot-label">Free Tools</span>
+    <div class="foot-links">
+      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
+      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
+      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
+      <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
+      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl &amp; Cassette Planner</a>
+      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
+      <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
+      <a href="https://tempo.tapetownstudio.com/">Tempo Map</a>
+      <a href="https://archive.tapetownstudio.com/" aria-current="page">Session Bag</a>
+      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Directories &amp; Archive</span>
+    <div class="foot-links">
+      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
+      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
+      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
+      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
+      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Tapetown Studio</span>
+    <div class="foot-links">
+      <a href="https://www.tapetownstudio.com/">Studio Home</a>
+      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
+      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
+      <a href="https://www.tapetownstudio.com/contact">Contact</a>
+      <a href="https://thereserve.dk/">The Reserve (2027)</a>
+      <a href="https://github.com/Tapetown-Audio/session-bag">GitHub (MIT)</a>
+    </div>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

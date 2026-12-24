@@ -1,5 +1,7 @@
 # Session Bag (`@tapetown-audio/session-bag`)
 
+Session Bag makes a checksum for every file in a recording or mix session, so you can tell years later whether a WAV on the backup drive has changed. Use it at [archive.tapetownstudio.com](https://archive.tapetownstudio.com/).
+
 Zero-dependency Recording Academy P&E Wing / NARAS DAW session archive hygiene auditor and RFC 8493 BagIt SHA-256 bit-rot verifier.
 
 - **Web App (100% browser-local, zero uploads):** [archive.tapetownstudio.com](https://archive.tapetownstudio.com/)
@@ -16,8 +18,11 @@ Months or years later, run `verify` (in the terminal or browser) to re-hash ever
 ## CLI Usage
 
 ```sh
+# Not on npm: clone it and run it with Node.js 18+
+git clone https://github.com/Tapetown-Audio/session-bag.git
+
 # 1. Audit NARAS archival hygiene and preview SESSION_INFO.md (writes nothing)
-npx @tapetown-audio/session-bag check ./MySong_Session \
+node session-bag/packages/core/bin/session-bag.mjs check ./MySong_Session \
   --artist "North Coast Quartet" \
   --project "Harbor Tapes" \
   --engineer "Rasmus Bredvig" \
@@ -25,15 +30,17 @@ npx @tapetown-audio/session-bag check ./MySong_Session \
   --bpm 122
 
 # 2. Hash every file with streaming SHA-256 and write BagIt + SESSION_INFO.md sidecars
-npx @tapetown-audio/session-bag seal ./MySong_Session \
+node session-bag/packages/core/bin/session-bag.mjs seal ./MySong_Session \
   --artist "North Coast Quartet" \
   --project "Harbor Tapes" \
   --engineer "Rasmus Bredvig" \
   --studio "Tapetown Studio"
 
 # 3. Verify integrity on an archive drive (exits 0 if all intact, 1 on corruption/missing/untracked)
-npx @tapetown-audio/session-bag verify ./MySong_Session
+node session-bag/packages/core/bin/session-bag.mjs verify ./MySong_Session
 ```
+
+The payload stays where it is, so `verify` is what checks a session sealed in place. For a bag that other BagIt tools and `shasum -a 256 -c manifest-sha256.txt` accept, move the session contents into a folder called `data` next to the four files ([RFC 8493, section 2.1.2](https://www.rfc-editor.org/rfc/rfc8493)). `verify` reads both layouts.
 
 Add `--json` to any command for machine-readable output, `--dry-run` on `seal`, or `--allow-untracked` on `verify`.
 

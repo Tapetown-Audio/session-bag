@@ -825,6 +825,7 @@ code {
   .routing-grid { grid-template-columns: 1fr; }
   .readout-row { grid-template-columns: 1fr; gap: 2px; }
   .toggle-check { margin-left: 0; width: 100%; }
+  #seal-inventory-counts { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

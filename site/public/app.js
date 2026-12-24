@@ -468,7 +468,7 @@ async function runSealPipeline(folderName, rawItems) {
     hideProgress("seal");
     showError(
       "seal",
-      `Failed while hashing local files: ${err?.message || String(err)}. For very large multi-gigabyte WAV files, use the streaming Node CLI: npx @tapetown-audio/session-bag seal <folder>.`
+      `Failed while hashing local files: ${err?.message || String(err)}. For very large multi-gigabyte WAV files, use the command-line version shown further down this page.`
     );
   }
 }
@@ -750,7 +750,7 @@ async function runVerifyPipeline(folderName, rawItems, demoNote = "") {
     hideProgress("verify");
     showError(
       "verify",
-      `Failed while verifying local archive: ${err?.message || String(err)}. For very large multi-gigabyte folders, use: npx @tapetown-audio/session-bag verify <folder>.`
+      `Failed while verifying local archive: ${err?.message || String(err)}. For very large multi-gigabyte folders, use the command-line version shown further down this page.`
     );
   }
 }

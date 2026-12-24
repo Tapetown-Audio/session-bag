@@ -543,7 +543,7 @@ export function generateSessionInfoMarkdown(metadata = {}, hygieneReport = null,
     lines.push("");
     lines.push("- **Checksum Algorithm:** SHA-256 (`manifest-sha256.txt`)");
     lines.push(`- **Payload-Oxum:** \`${bagSummary.payloadOctets}.${bagSummary.payloadCount}\``);
-    lines.push("- **CLI Verification:** `npx @tapetown-audio/session-bag verify .`");
+    lines.push("- **CLI Verification:** clone https://github.com/Tapetown-Audio/session-bag and run `node session-bag/packages/core/bin/session-bag.mjs verify <this folder>` (Node.js 18+).");
     lines.push("- **Browser Verification:** Drop this folder into https://archive.tapetownstudio.com/ (100% local, zero uploads).");
     lines.push("");
   }

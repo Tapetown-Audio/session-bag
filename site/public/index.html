@@ -191,7 +191,7 @@
           "name": "Why use RFC 8493 BagIt instead of a proprietary backup app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because it is plain text and an open standard, used by the Library of Congress among others. If you move the session contents into a folder called data next to the four files, any BagIt program can check it, and so can shasum -a 256 -c manifest-sha256.txt on a Mac or sha256sum -c manifest-sha256.txt on Linux. If you leave the files where they are, only Session Bag can check them, because the standard wants everything inside data."
+            "text": "Because it is plain text and an open standard, used by the Library of Congress among others. If you move the session contents into a folder called data next to the four files, any BagIt program can check it, and so can shasum -a 256 -c manifest-sha256.txt on a Mac or sha256sum -c manifest-sha256.txt on Linux. A file name with a % in it is the exception: the standard writes it as %25 in the list, and shasum does not read that. If you leave the files where they are, only Session Bag can check them, because the standard wants everything inside data."
           }
         },
         {
@@ -595,7 +595,7 @@ node session-bag/packages/core/bin/session-bag.mjs verify ./MySong_Session</pre>
   <p>Because these four files are plain UTF-8 text sitting next to your audio, your archive stays readable on macOS, Windows, and Linux without proprietary software or subscriptions.</p>
 
   <h3>NARAS / Recording Academy P&amp;E Wing Session Hygiene</h3>
-  <p>A checksum tells you the files are the same. It does not tell you they will open in ten years, when the DAW and the plugins have moved on. These checks follow the <a href="https://www.grammy.com/technical-guidelines">delivery recommendations from the Recording Academy&#39;s Producers &amp; Engineers Wing</a>, which also ask for at least three copies of the master in two or more places, 24-bit files at 48 kHz or higher, and an MD5 checksum with a delivery. Session Bag writes SHA-256, so add MD5 if a label asks for it.</p>
+  <p>A checksum tells you the files are the same. It does not tell you they will open in ten years, when the DAW and the plugins have moved on. These checks follow the <a href="https://www.grammy.com/producers-engineers-wing/technical-guidelines/">delivery recommendations from the Recording Academy&#39;s Producers &amp; Engineers Wing</a>, which also ask for at least three copies of the master in two or more places, 24-bit files at 48 kHz or higher, and an MD5 checksum with a delivery. Session Bag writes SHA-256, so add MD5 if a label asks for it.</p>
   <ul class="dash">
     <li><strong>Consolidate zero-start lossless stems:</strong> Export every multitrack or stem as uncompressed 24-bit WAV or AIFF starting at bar 1 (00:00:00) so any future DAW aligns every instrument automatically.</li>
     <li><strong>Include a printed stereo reference mix:</strong> Always archive the final stereo mix (and rough mix if unfinished) alongside the stems so future engineers can match the intended balance, reverb tails, and tone.</li>
@@ -633,7 +633,7 @@ node session-bag/packages/core/bin/session-bag.mjs verify ./MySong_Session</pre>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Why use RFC 8493 BagIt instead of a proprietary backup app?</h3>
-      <p class="faq-a">Because it is plain text and an <a href="https://www.rfc-editor.org/rfc/rfc8493">open standard</a>, used by the Library of Congress among others. If you move the session contents into a folder called <code>data</code> next to the four files, any BagIt program can check it, and so can <code>shasum -a 256 -c manifest-sha256.txt</code> on a Mac or <code>sha256sum -c manifest-sha256.txt</code> on Linux. If you leave the files where they are, only Session Bag can check them, because the standard wants everything inside <code>data</code>.</p>
+      <p class="faq-a">Because it is plain text and an <a href="https://www.rfc-editor.org/rfc/rfc8493">open standard</a>, used by the Library of Congress among others. If you move the session contents into a folder called <code>data</code> next to the four files, any BagIt program can check it, and so can <code>shasum -a 256 -c manifest-sha256.txt</code> on a Mac or <code>sha256sum -c manifest-sha256.txt</code> on Linux. A file name with a % in it is the exception: the standard writes it as <code>%25</code> in the list, and <code>shasum</code> does not read that. If you leave the files where they are, only Session Bag can check them, because the standard wants everything inside <code>data</code>.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">How should I archive very large multi-gigabyte multitrack sessions?</h3>
